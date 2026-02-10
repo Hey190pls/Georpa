@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Савана Африки</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+}
+header {
+    background-color: #e6b566;
+    padding: 30px;
+    text-align: center;
+}
+section {
+    padding: 30px;
+}
+.block {
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+}
+.game {
+    background-color: #fff1c1;
+    padding: 25px;
+    border-radius: 10px;
+}
+button {
+    margin-top: 8px;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 8px;
+    background-color: #e09f3e;
+    cursor: pointer;
+}
+footer {
+    background-color: #4e342e;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Савана Африки</h1>
+<p>Природна зона, з якою найчастіше асоціюють Африку</p>
+</header>
+
+<section>
+<div class="block">
+<h2>Основна природна зона</h2>
+
+<p>
+Савана займає велику частину Африки. Саме її зазвичай показують у фільмах,
+коли говорять про цей материк. Це відкриті простори з високою травою,
+рідкими деревами і великою кількістю тварин.
+</p>
+
+<p>
+Клімат у савані теплий. Є сухий сезон і сезон дощів.
+Через це тварини часто мігрують у пошуках води та їжі.
+</p>
+
+<p>
+У савані живуть леви, слони, жирафи, зебри, антилопи.
+Багато з них збираються у стада.
+Хижаки полюють, травоїдні постійно пересуваються.
+Тут природа не стоїть на місці.
+</p>
+
+<p>
+Саме тому савану вважають головною природною зоною Африки.
+Вона найбільше показує життя материка.
+</p>
+</div>
+</section>
+
+<section>
+<div class="block">
+<h2>Інші природні зони</h2>
+
+<p>
+В Африці є й інші природні зони, але вони менш поширені або менш зручні для життя.
+</p>
+
+<ul>
+<li><b>Екваторіальні ліси</b> — дуже вологі та густі.</li>
+<li><b>Пустелі</b> — майже без рослин і з дуже високою температурою.</li>
+<li><b>Гори</b> — займають невеликі території.</li>
+</ul>
+
+<p>
+Порівняно з ними савана є найбільш заселеною тваринами.
+</p>
+</div>
+</section>
+
+<section>
+<div class="game">
+<h2>Гра: «Ти в савані»</h2>
+<p>Уяви, що ти потрапив у савану. Обери, як ти діятимеш.</p>
+
+<p><b>Ситуація 1:</b> Ти побачив дикого лева.</p>
+<button onclick="add(0)">Відійду і не буду наближатись</button><br>
+<button onclick="add(1)">Підійду ближче заради фото</button>
+
+<p><b>Ситуація 2:</b> Сильна спека.</p>
+<button onclick="add(0)">Захищуся від сонця і візьму воду</button><br>
+<button onclick="add(1)">Проігнорую, піду далі</button>
+
+<p><b>Ситуація 3:</b> Настає ніч.</p>
+<button onclick="add(0)">Залишуся в безпечному місці</button><br>
+<button onclick="add(1)">Піду гуляти саваною</button>
+
+<p><b>Результат:</b> <span id="res">—</span></p>
+<button onclick="finish()">Показати результат</button>
+</div>
+</section>
+
+<footer>
+<p>Навчальний сайт про природні зони Африки</p>
+</footer>
+
+<script>
+let risk = 0;
+
+function add(x){
+    risk += x;
+}
+
+function finish(){
+    let text;
+    if(risk === 0){
+        text = "Ти поводишся розумно і зможеш вижити в савані.";
+    } else if(risk <= 2){
+        text = "Є ризик, але з допомогою інших виживеш.";
+    } else {
+        text = "У савані так поводитись небезпечно.";
+    }
+    document.getElementById("res").innerText = text;
+}
+</script>
+
+</body>
+</html>
